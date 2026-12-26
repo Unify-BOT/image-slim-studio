@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="画像を端末内で軽量化する無料ツール。JPEG・PNG・WebPに対応。"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>画像軽量化スタジオ | 端末内で画像圧縮</title><link rel="stylesheet" href="./style.css"><link rel="icon" href="./favicon.svg"></head>
+<body><a class="skip" href="#main">メインへ移動</a>
+<header><div class="top"><a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">画像軽量化スタジオ</a><span class="security"><span class="dot"></span>端末内で処理</span></div></header>
+<main id="main" class="shell">
+<section class="intro"><div class="eyebrow">画像ツール / 無料</div><h1>画像を軽く、<br class="mobile">もっと使いやすく。</h1><p>サイズや画質を調整して、複数の画像をまとめて変換できます。画像は外部に送信されません。</p></section>
+<section class="drop" id="drop" aria-label="画像の追加"><div class="drop-icon" aria-hidden="true">＋</div><div><h2>画像を追加</h2><p>ドラッグ＆ドロップ、またはファイルを選択</p><p class="muted">JPEG・PNG・WebP / 最大24枚・1枚30 MiB</p></div><input id="input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden><button id="choose" type="button" class="primary">画像を選択</button><button id="sample" type="button" class="secondary">架空サンプルで試す</button></section>
+<div id="notice" class="notice" role="status" aria-live="polite">画像を選択すると変換の準備ができます。</div>
+<div class="layout">
+<section class="settings card" aria-labelledby="settings-title"><div class="panel-title"><span class="step">01</span><h2 id="settings-title">変換設定</h2></div>
+<label for="format">保存形式</label><select id="format"><option value="webp">WebP（軽量・おすすめ）</option><option value="jpg">JPEG（互換性重視）</option><option value="png">PNG（透過・無劣化）</option></select>
+<label for="quality">画質 <output id="quality-value" for="quality">80%</output></label><input type="range" min="10" max="100" step="5" value="80" id="quality"><p class="help" id="quality-help">画質を下げるほど容量が小さくなる傾向があります。</p>
+<label for="maxwidth">最大サイズ（ピクセル）</label><div class="dimension"><div><label for="maxwidth">幅</label><input id="maxwidth" type="number" min="1" max="8192" value="1600" inputmode="numeric"></div><span>×</span><div><label for="maxheight">高さ</label><input id="maxheight" type="number" min="1" max="8192" value="1600" inputmode="numeric"></div></div><p class="help">元の縦横比を維持。拡大はしません。</p>
+<button class="primary full" id="convert" type="button" disabled>まとめて変換</button><p class="help">変換中は1枚ずつ処理します。</p>
+</section>
+<section class="results card" aria-labelledby="result-title"><div class="panel-title"><span class="step">02</span><h2 id="result-title">画像と変換結果</h2><span class="count" id="count">0枚</span></div><div class="stats"><div><span id="total-label">元画像の容量</span><strong id="total-in">—</strong></div><div><span>変換後の容量</span><strong id="total-out">—</strong></div><div><span>削減率</span><strong id="saved">—</strong></div></div>
+<div class="actions"><button id="download-all" class="primary" type="button" disabled>一括保存（ZIP）</button><button id="clear" class="secondary" type="button" disabled>すべて削除</button></div>
+<div id="empty" class="empty"><p>まだ画像がありません</p><span>画像を追加すると、ここに一覧と結果が表示されます。</span></div>
+<ul id="items" class="items" aria-label="画像の一覧"></ul><p class="help" id="result-help">JPEG変換時の透明部分は白になります。出力には元の撮影情報などを引き継ぎません。</p></section></div>
+<footer><span>画像軽量化スタジオ · MITライセンス</span><a href="https://github.com/Unify-BOT/image-slim-studio">ソースコード</a></footer></main>
+<script src="./core.js"></script><script src="./app.js" defer></script></body></html>
